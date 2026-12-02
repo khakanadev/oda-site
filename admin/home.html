@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Главная страница — Админка O.D.A</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=202612021920">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=202612021920">
 </head>
 <body class="admin" data-root="../" data-apage="home">
 <div class="a-layout">
@@ -38,10 +38,10 @@
     </div>
   </main>
 </div>
-<script src="../assets/js/stones.js"></script>
-<script src="../assets/js/data.js"></script>
-<script src="../assets/js/main.js"></script>
-<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/stones.js?v=202612021920"></script>
+<script src="../assets/js/data.js?v=202612021920"></script>
+<script src="../assets/js/main.js?v=202612021920"></script>
+<script src="../assets/js/admin.js?v=202612021920"></script>
 <script>
   const B = [["Баннер (hero)", 1], ["Категории", 1], ["Новинки", 1], ["«Почему O.D.A» — ценность камня", 1], ["Камень по знаку зодиака", 1], ["Баннер акции", 1], ["Статьи: 3 материала", 1], ["Преимущества", 1], ["Лента ВК", 1], ["Отзывы", 0], ["Подписка", 1]];
   document.getElementById("blocks").innerHTML = B.map((b, i) => `<div class="switch"><span><span class="muted" style="cursor:grab;margin-right:10px">⋮⋮</span>${i + 1}. ${b[0]}</span><span style="display:flex;gap:10px;align-items:center"><button class="btn-a" style="padding:4px 10px">Настроить</button><button class="toggle ${b[1] ? "on" : ""}" onclick="this.classList.toggle('on')"></button></span></div>`).join("");
