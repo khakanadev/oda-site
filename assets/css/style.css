@@ -517,3 +517,20 @@ body.hide-notes .note { display: none; }
 .look-row .palette__dot { width: 40px; height: 40px; }
 .look-row__name { margin-left: auto; font-family: var(--font-display); font-size: 20px; }
 @media (max-width: 860px) { .look-row__name { margin-left: 0; width: 100%; } }
+
+/* ---------- Шапка v2: симметрия, логотип строго по центру ---------- */
+.header__inner { grid-template-columns: 1fr auto 1fr; height: 80px; }
+.header__side { display: flex; align-items: center; gap: 32px; min-width: 0; }
+.header__side--right { justify-content: flex-end; }
+.nav { gap: 28px; font-size: 14px; letter-spacing: .01em; text-transform: none; font-weight: 500; }
+.nav a { padding: 4px 0; }
+.header__actions { gap: 2px; }
+.header .logo__img { height: 44px; }
+.header .icon-btn svg { width: 19px; height: 19px; }
+@media (max-width: 1080px) { .nav { gap: 20px; font-size: 13px; } .header__side { gap: 20px; } }
+@media (max-width: 960px) {
+  .header .nav { display: none; }
+  .burger { display: inline-grid; }
+  .header__inner { height: 64px; }
+  .header .logo__img { height: 34px; }
+}

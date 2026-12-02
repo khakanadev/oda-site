@@ -34,32 +34,41 @@
       <img class="logo__img logo__img--dark" src="${R}assets/img/logo-dark.png" alt="" aria-hidden="true">
       <span class="logo__sub">украшения с натуральными камнями</span></a>`;
 
-  const navItems = [
+  const navLeft = [
     ["catalog.html", "Каталог", "catalog"],
-    ["stones.html", "Камни и знаки", "stones"],
-    ["look.html", "Камень к образу", "look"],
+    ["stones.html", "Камни", "stones"],
+    ["look.html", "Камень к образу", "look"]
+  ];
+  const navRight = [
     ["journal.html", "Статьи", "journal"],
-    ["promo.html", "Акции", "promo"],
     ["info.html", "О бренде", "info"]
   ];
-  const nav = navItems.map(([h, t, k]) => `<a href="${R}${h}" class="${page === k ? "active" : ""}">${t}</a>`).join("");
+  const link = ([h, t, k]) => `<a href="${R}${h}" class="${page === k ? "active" : ""}">${t}</a>`;
+  const mobileNav = [...navLeft, ...navRight, ["promo.html", "Акции", "promo"]].map(link).join("");
+  const headerLogo = `<a href="${R}index.html" class="logo" aria-label="O.D.A — на главную">
+      <img class="logo__img logo__img--light" src="${R}assets/img/logo-light.png" alt="O.D.A">
+      <img class="logo__img logo__img--dark" src="${R}assets/img/logo-dark.png" alt="" aria-hidden="true"></a>`;
 
   const header = document.getElementById("site-header");
   if (header) {
     header.outerHTML = `
     <header class="header">
       <div class="container header__inner">
-        <nav class="nav">${nav}</nav>
-        <button class="icon-btn burger" aria-label="Меню" onclick="document.querySelector('.mobile-nav').classList.toggle('open')">${I.burger}</button>
-        ${logo}
-        <div class="header__actions">
-          <button class="icon-btn theme-toggle" onclick="odaToggleTheme()" title="Светлая / тёмная тема">${I.moon}<span data-theme-label>Светлая</span></button>
-          <button class="icon-btn hide-m" aria-label="Поиск">${I.search}</button>
-          <a class="icon-btn hide-m" href="${R}catalog.html?fav=1" aria-label="Избранное">${I.heart}<span class="count">2</span></a>
-          <a class="icon-btn" href="${R}cart.html" aria-label="Корзина">${I.bag}<span class="count">1</span></a>
+        <div class="header__side">
+          <button class="icon-btn burger" aria-label="Меню" onclick="document.querySelector('.mobile-nav').classList.toggle('open')">${I.burger}</button>
+          <nav class="nav">${navLeft.map(link).join("")}</nav>
+        </div>
+        ${headerLogo}
+        <div class="header__side header__side--right">
+          <nav class="nav">${navRight.map(link).join("")}</nav>
+          <div class="header__actions">
+            <button class="icon-btn" onclick="odaToggleTheme()" aria-label="Светлая / тёмная тема" title="Светлая / тёмная тема">${I.moon}</button>
+            <button class="icon-btn hide-m" aria-label="Поиск">${I.search}</button>
+            <a class="icon-btn" href="${R}cart.html" aria-label="Корзина">${I.bag}<span class="count">1</span></a>
+          </div>
         </div>
       </div>
-      <nav class="mobile-nav">${nav}</nav>
+      <nav class="mobile-nav">${mobileNav}</nav>
     </header>`;
   }
 
