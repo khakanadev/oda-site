@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная страница — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="home">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Главная страница</h1></div>
+      <div class="actions"><a class="btn-a" href="../index.html" target="_blank">Открыть ↗</a><button class="btn-a btn-a--primary">Сохранить</button></div>
+    </div>
+
+    <div class="panel">
+      <h2>Блоки главной <span class="muted" style="font-weight:400;font-size:12px">перетащите, чтобы изменить порядок · переключатель скрывает блок</span></h2>
+      <div id="blocks"></div>
+    </div>
+    <div class="a-grid a-grid--2" style="margin-top:20px">
+      <div class="panel"><h2>Баннер (hero)</h2>
+        <div class="a-field"><label>Надзаголовок</label><input class="a-input" value="Новая коллекция · Зима 2026"></div>
+        <div class="a-field"><label>Заголовок</label><input class="a-input" value="Камень, который останется с вами"></div>
+        <div class="a-field"><label>Текст</label><textarea class="a-input" rows="2">Кольца, комплекты и колье из натуральных камней…</textarea></div>
+        <div class="a-grid a-grid--2" style="gap:10px"><div class="a-field"><label>Кнопка 1</label><input class="a-input" value="Смотреть каталог → /catalog"></div><div class="a-field"><label>Кнопка 2</label><input class="a-input" value="Камень по знаку → /stones#zodiac"></div></div>
+        <div class="a-field"><label>Фото / видео</label><div class="uploader" style="grid-template-columns:1fr 1fr 1fr" id="hero-up"></div></div>
+      </div>
+      <div class="panel"><h2>Верхняя строка и подвал</h2>
+        <div class="a-field"><label>Текст верхней строки</label><input class="a-input" value="Бесплатная доставка от 5 000 ₽ · Мешочек для хранения в подарок к каждому заказу"></div>
+        <div class="a-field"><label>Ссылки на соцсети и площадки</label><input class="a-input" value="vk.ru/oda_39"><input class="a-input" style="margin-top:6px" placeholder="Ozon — ссылка на магазин"><input class="a-input" style="margin-top:6px" placeholder="Авито — ссылка на профиль"><input class="a-input" style="margin-top:6px" placeholder="Telegram"></div>
+        <div class="a-field"><label>Реквизиты в подвале</label><input class="a-input" value="ИП [ФИО], ИНН [—], ОГРНИП [—]"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const B = [["Баннер (hero)", 1], ["Категории", 1], ["Новинки", 1], ["«Почему O.D.A» — ценность камня", 1], ["Камень по знаку зодиака", 1], ["Баннер акции", 1], ["Статьи: 3 материала", 1], ["Преимущества", 1], ["Лента ВК", 1], ["Отзывы", 0], ["Подписка", 1]];
+  document.getElementById("blocks").innerHTML = B.map((b, i) => `<div class="switch"><span><span class="muted" style="cursor:grab;margin-right:10px">⋮⋮</span>${i + 1}. ${b[0]}</span><span style="display:flex;gap:10px;align-items:center"><button class="btn-a" style="padding:4px 10px">Настроить</button><button class="toggle ${b[1] ? "on" : ""}" onclick="this.classList.toggle('on')"></button></span></div>`).join("");
+  document.getElementById("hero-up").innerHTML = ODA.ph("#6B4C9A", "", "", "hero") + '<div class="add">+ Мобильная версия</div><div class="add">+ Видео</div>';
+</script>
+</body>
+</html>

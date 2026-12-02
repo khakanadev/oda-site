@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="catalog">
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / <span id="crumb">Каталог</span></div>
+    <h1 id="title" style="font-size:clamp(36px,5vw,56px)">Каталог</h1>
+    <p>Кольца, комплекты и колье из натуральных камней. Проданные изделия остаются в архиве: по ним можно заказать похожее.</p>
+    <div class="cat-tabs" id="tabs"></div>
+  </div>
+
+  <div class="catalog">
+    <aside class="filters" id="filters">
+      <div class="filter"><h4>Камень</h4><div id="f-stone"></div></div>
+      <div class="filter"><h4>Цвет</h4><div class="swatches" id="f-color"></div></div>
+      <div class="filter"><h4>Знак зодиака</h4><div class="chips" id="f-zodiac"></div></div>
+      <div class="filter"><h4>Фурнитура</h4>
+        <label><input type="checkbox" data-f="metal" value="Серебро 925"> Серебро 925</label>
+        <label><input type="checkbox" data-f="metal" value="Ювелирный сплав"> Ювелирный сплав</label>
+        <span class="muted" style="font-size:12px">В ВК фурнитура не указана — заполнить при переносе</span>
+      </div>
+      <div class="filter"><h4>Цена, ₽</h4><div class="range"><input placeholder="от 1 500"><input placeholder="до 5 000"></div></div>
+      <div class="filter"><h4>Размер кольца</h4><div class="chips">
+        <button class="chip">16</button><button class="chip">16.5</button><button class="chip">17</button><button class="chip">17.5</button><button class="chip">18</button><button class="chip">18.5</button><button class="chip">19</button></div></div>
+      <div class="filter"><h4>Наличие</h4>
+        <label><input type="checkbox" id="f-avail" checked> Только в наличии</label>
+        <label><input type="checkbox" id="f-sale"> Со скидкой</label>
+      </div>
+      <button class="btn btn--ghost btn--sm" onclick="resetFilters()">Сбросить фильтры</button>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="btn btn--ghost btn--sm filters-toggle" onclick="document.getElementById('filters').classList.toggle('open')">Фильтры</button>
+          <span class="muted" id="count"></span>
+        </div>
+        <select class="select" id="sort">
+          <option value="new">Сначала новые</option>
+          <option value="cheap">Сначала дешевле</option>
+          <option value="exp">Сначала дороже</option>
+        </select>
+      </div>
+      <div class="grid grid--3" id="grid"></div>
+      <div class="pagination"><a class="active" href="#">1</a><a href="#">2</a><a href="#">→</a></div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const state = { type: ODA.qs("type"), zodiac: ODA.qs("zodiac"), stone: new Set(), color: new Set(), metal: new Set(), sort: "new" };
+  if (ODA.qs("stone")) state.stone.add(ODA.qs("stone"));
+  if (ODA.qs("status") === "sold") document.getElementById("f-avail").checked = false;
+
+  const tabs = [["", "Все"], ...Object.entries(ODA.types).map(([k, t]) => [k, t.name])];
+  function renderTabs() {
+    document.getElementById("tabs").innerHTML = tabs.map(([k, n]) =>
+      `<button class="chip ${(state.type || "") === k ? "active" : ""}" onclick="state.type='${k}'||null;render()">${n}</button>`).join("");
+    const t = state.type ? ODA.types[state.type].name : "Каталог";
+    document.getElementById("title").textContent = t;
+    document.getElementById("crumb").textContent = t;
+  }
+
+  const stones = ODA.stones.filter(st => ODA.products.some(p => p.stoneId === st.id)).map(st => [st.id, st.name]);
+  document.getElementById("f-stone").innerHTML = stones.map(([id, n]) =>
+    `<label><input type="checkbox" data-f="stone" value="${id}" ${state.stone.has(id) ? "checked" : ""}> ${n}</label>`).join("");
+  document.getElementById("f-color").innerHTML = Object.entries(ODA.colors).map(([k, c]) =>
+    `<span class="swatch" title="${c.name}" data-color="${k}" style="background:${c.hex}"></span>`).join("");
+  document.getElementById("f-zodiac").innerHTML = ODA.zodiac.map(z =>
+    `<button class="chip ${state.zodiac === z.id ? "active" : ""}" data-z="${z.id}">${z.sym}&#xFE0E; ${z.name}</button>`).join("");
+
+  document.querySelectorAll("[data-f]").forEach(cb => cb.onchange = () => {
+    state[cb.dataset.f][cb.checked ? "add" : "delete"](cb.value); render();
+  });
+  document.querySelectorAll(".swatch").forEach(s => s.onclick = () => {
+    const k = s.dataset.color; s.classList.toggle("active");
+    state.color.has(k) ? state.color.delete(k) : state.color.add(k); render();
+  });
+  document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => {
+    state.zodiac = state.zodiac === b.dataset.z ? null : b.dataset.z;
+    document.querySelectorAll("[data-z]").forEach(x => x.classList.toggle("active", x.dataset.z === state.zodiac)); render();
+  });
+  ["f-avail", "f-sale"].forEach(id => document.getElementById(id).onchange = render);
+  document.getElementById("sort").onchange = e => { state.sort = e.target.value; render(); };
+  function resetFilters() { location.href = "catalog.html"; }
+
+  function render() {
+    renderTabs();
+    let list = ODA.products.filter(p =>
+      (!state.type || p.type === state.type) &&
+      (!state.zodiac || p.zodiac.includes(state.zodiac)) &&
+      (!state.stone.size || state.stone.has(p.stoneId)) &&
+      (!state.color.size || state.color.has(p.color)) &&
+      (!state.metal.size || state.metal.has(p.metal)) &&
+      (!document.getElementById("f-avail").checked || p.status !== "sold") &&
+      (!document.getElementById("f-sale").checked || p.oldPrice));
+    if (state.sort === "cheap") list.sort((a, b) => a.price - b.price);
+    if (state.sort === "exp") list.sort((a, b) => b.price - a.price);
+    list.sort((a, b) => (a.status === "sold") - (b.status === "sold"));
+    document.getElementById("count").textContent = `${list.length} изделий`;
+    document.getElementById("grid").innerHTML = list.length ? list.map(ODA.card).join("")
+      : `<div style="grid-column:1/-1;text-align:center;padding:60px 0"><h3>Ничего не нашлось</h3><p class="muted">Попробуйте убрать часть фильтров или <a class="gold" href="info.html#custom">закажите изделие с нужным камнем</a>.</p></div>`;
+  }
+  render();
+</script>
+</body>
+</html>

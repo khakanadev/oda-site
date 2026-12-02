@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Товары — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="products">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Товары</h1></div>
+      <div class="actions"><input class="a-search" placeholder="Название, артикул, камень"><a class="btn-a btn-a--primary" href="product.html?new=1">+ Добавить товар</a></div>
+    </div>
+
+    <div class="panel">
+      <div class="a-tabs">
+        <button class="active">Все <span class="muted">12</span></button><button>В наличии <span class="muted">8</span></button><button>Бронь <span class="muted">1</span></button>
+        <button>Проданы (архив) <span class="muted">2</span></button><button>Черновики <span class="muted">1</span></button><button>С ошибками площадок <span class="muted">2</span></button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <select class="a-input" style="width:auto"><option>Тип: все</option><option>Кольца</option><option>Комплекты</option><option>Колье</option></select>
+        <select class="a-input" style="width:auto"><option>Камень: все</option></select>
+        <select class="a-input" style="width:auto"><option>Площадка: все</option><option>Нет на Ozon</option><option>Нет на Авито</option><option>Нет в ВК</option></select>
+        <span style="flex:1"></span>
+        <span class="muted" style="align-self:center">Выбрано: 0</span>
+        <button class="btn-a">Опубликовать на площадках</button>
+        <button class="btn-a">Изменить цену</button>
+        <button class="btn-a btn-a--danger">Снять с продажи</button>
+      </div>
+      <div class="a-table-wrap"><table class="a-table" id="tbl"></table></div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const chState = p => p.status === "sold" ? { site: "on", vk: "off", ozon: "off", avito: "off" }
+    : p.vk === 8041473 ? { site: "on", vk: "on", ozon: "on", avito: "err" }
+    : p.vk === 8156890 ? { site: "on", vk: "on", ozon: "wait", avito: "on" }
+    : p.vk === 8374968 ? { site: "on", vk: "on", ozon: "off", avito: "on" }
+    : { site: "on", vk: "on", ozon: "on", avito: "on" };
+  document.getElementById("tbl").innerHTML = `<tr><th><input type="checkbox"></th><th></th><th>Название</th><th>Тип / камень</th><th>Цена</th><th>Статус</th><th>Площадки</th><th></th></tr>` +
+    ODA.products.map(p => {
+      const s = chState(p);
+      return `<tr><td><input type="checkbox"></td><td>${ODA.ph(p.hex, "", "", p.id)}</td>
+        <td><a href="product.html?id=${p.id}"><b>${p.name}</b></a><div class="muted" style="font-size:12px">${p.id.toUpperCase()}</div></td>
+        <td>${ODA.types[p.type].one}<div class="muted" style="font-size:12px">${p.stone} · ${p.metal}</div></td>
+        <td><b>${ODA.money(p.price)}</b>${p.oldPrice ? `<div class="muted" style="font-size:12px"><s>${ODA.money(p.oldPrice)}</s></div>` : ""}</td>
+        <td>${ODA.statusPill(p.status)}</td>
+        <td style="white-space:nowrap">${["site", "vk", "ozon", "avito"].map(c => ODA.chan(c, s[c])).join("")}</td>
+        <td style="white-space:nowrap">${p.status === "sold" ? '<button class="btn-a">Вернуть в продажу</button>' : '<button class="btn-a btn-a--gold">✓ Продано</button>'} <a class="btn-a" href="product.html?id=${p.id}">✎</a></td></tr>`;
+    }).join("");
+</script>
+</body>
+</html>

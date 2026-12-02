@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Справочник камней — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="stones">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Справочник камней</h1></div>
+      <div class="actions"><input class="a-search" placeholder="Найти камень"><button class="btn-a btn-a--primary">+ Камень</button></div>
+    </div>
+
+    <div class="a-grid a-grid--main">
+      <div class="panel"><div class="a-table-wrap"><table class="a-table" id="tbl"></table></div></div>
+      <aside class="panel" id="edit"></aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const Z = id => (ODA.zodiac.find(z => z.id === id) || {}).name || id;
+  document.getElementById("tbl").innerHTML = `<tr><th></th><th>Камень</th><th>Группа</th><th>Моос</th><th>Знаки</th><th>Товаров</th></tr>` +
+    ODA.stones.map(s => `<tr onclick="edit('${s.id}')" style="cursor:pointer"><td>${ODA.ph(s.hex)}</td><td><b>${s.name}</b></td><td>${s.group}</td><td>${s.mohs}</td><td class="muted" style="font-size:12px">${s.zodiac.map(Z).join(", ")}</td><td>${ODA.products.filter(p => p.stoneId === s.id).length}</td></tr>`).join("");
+  function edit(id) {
+    const s = ODA.stones.find(x => x.id === id);
+    document.getElementById("edit").innerHTML = `<h2>${s.name}</h2>
+      <div class="a-field"><label>Фото-образец</label><div style="width:96px">${ODA.ph(s.hex, "", "ph--square")}</div></div>
+      <div class="a-field"><label>Группа</label><input class="a-input" value="${s.group}"></div>
+      <div class="a-field"><label>Цвета</label><input class="a-input" value="${s.colors.join(", ")}"></div>
+      <div class="a-field"><label>Твёрдость (Моос)</label><input class="a-input" value="${s.mohs}"></div>
+      <div class="a-field"><label>Месторождения</label><input class="a-input" value="${s.origin}"></div>
+      <div class="a-field"><label>Описание</label><textarea class="a-input" rows="3">${s.desc}</textarea></div>
+      <div class="a-field"><label>Знаки зодиака</label><input class="a-input" value="${s.zodiac.map(Z).join(", ")}"></div>
+      <div class="a-field"><label>Цвет для «Камень к образу»</label><div style="display:flex;gap:8px;align-items:center"><input type="color" value="${s.hex}" style="width:44px;height:36px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none"><input class="a-input" value="${s.hex}"></div><span class="hint">Основной оттенок камня. По нему подбор находит камни «в тон» и «на контрасте» к цвету одежды</span></div>
+      <div class="a-field"><label>Сочетается с цветами одежды (вручную)</label><input class="a-input" placeholder="Например: тёмно-синий, бежевый, чёрный"><span class="hint">Необязательно. Поднимает камень выше в подборке для этих цветов</span></div>
+      <div class="a-field"><label>Уход</label><textarea class="a-input" rows="3">${s.care}</textarea></div>
+      <div class="a-field"><label>Традиционные значения <span class="muted">(эзотерика, с пометкой на сайте)</span></label><textarea class="a-input" rows="2" placeholder="Необязательно"></textarea></div>
+      <button class="btn-a btn-a--primary">Сохранить</button>`;
+  }
+  edit("amethyst");
+</script>
+</body>
+</html>

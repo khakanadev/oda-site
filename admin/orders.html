@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заказы — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="orders">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Заказы и заявки</h1></div>
+      <div class="actions"><input class="a-search" placeholder="№ заказа, имя, телефон"><button class="btn-a">Экспорт в Excel</button></div>
+    </div>
+
+    <div class="a-grid a-grid--main">
+      <div class="panel">
+        <div class="a-tabs">
+          <button class="active">Все</button><button>Новые <span class="muted">3</span></button><button>Оплачены</button><button>Собрать / отправить</button><button>Доставлены</button><button>Отмены и возвраты</button><button>Заявки «хочу похожее» <span class="muted">2</span></button>
+        </div>
+        <div class="a-table-wrap"><table class="a-table" id="tbl"></table></div>
+      </div>
+      <aside class="panel">
+        <h2>Заказ #1042 <span class="st st--ok">Оплачен</span></h2>
+        <div class="kv"><span>Канал</span><span>Сайт</span><span>Покупатель</span><span>Анна Иванова</span><span>Телефон</span><span>+7 900 000-00-00</span><span>E-mail</span><span>anna@mail.ru</span><span>Доставка</span><span>СДЭК ПВЗ, Москва, ул. …</span><span>Оплата</span><span>ЮKassa · карта · 3 600 ₽</span><span>Чек 54-ФЗ</span><span><a class="gold" href="#">Сформирован ↗</a></span></div>
+        <div style="margin:16px 0;display:flex;gap:10px;align-items:center"></div>
+        <div class="line-item" id="li"></div>
+        <div class="a-field" style="margin-top:16px"><label>Трек-номер</label><input class="a-input" placeholder="Создать отправление в СДЭК"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-a btn-a--primary">Создать накладную СДЭК</button><button class="btn-a">Печать</button><button class="btn-a btn-a--danger">Отмена / возврат</button></div>
+        <div class="a-field" style="margin-top:16px"><label>Заметка</label><textarea class="a-input" rows="2" placeholder="Видна только вам"></textarea></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  document.querySelector(".kv + div").remove();
+  const p = ODA.products[0];
+  document.getElementById("li").innerHTML = `${ODA.ph(p.hex, "", "", p.id)}<div><b>${p.name}</b><div class="muted" style="font-size:12px">размер 17</div></div><b>${ODA.money(p.price)}</b>`;
+  const rows = [
+    ["#1042", "Анна И.", "Колье из лазурита", "site", "3 600 ₽", '<span class="st st--ok">Оплачен</span>', "02.12 14:20"],
+    ["OZ-8812", "Ozon", "Чокер с сапфиром", "ozon", "3 800 ₽", '<span class="st st--warn">Собрать до 18:00</span>', "02.12 11:05"],
+    ["AV-5521", "Мария", "Кольцо Коралл Fossil", "avito", "2 300 ₽", '<span class="st st--warn">Отгрузить в ПВЗ</span>', "01.12 19:40"],
+    ["VK-311", "Ольга С.", "Колье из флюорита", "vk", "3 700 ₽", '<span class="st st--off">Ждёт оплаты</span>', "01.12 16:12"],
+    ["#1041", "Екатерина", "Браслет Родонит", "site", "1 800 ₽", '<span class="st st--ok">Доставлен</span>', "25.11"],
+    ["З-17", "Ирина (ВК)", "Хочу похожее: «Браслет Варисцит»", "site", "—", '<span class="st st--warn">Заявка</span>', "24.11"]
+  ];
+  document.getElementById("tbl").innerHTML = `<tr><th>№</th><th>Покупатель</th><th>Товар</th><th>Канал</th><th>Сумма</th><th>Статус</th><th>Дата</th></tr>` +
+    rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${ODA.chan(r[3], "on")}</td><td>${r[4]}</td><td>${r[5]}</td><td class="muted">${r[6]}</td></tr>`).join("");
+</script>
+</body>
+</html>

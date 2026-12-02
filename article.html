@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статья — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="journal">
+<div id="site-header"></div>
+
+<main>
+  <article class="article">
+    <div class="article__head">
+      <div class="crumbs"><a href="index.html">Главная</a> / <a href="journal.html">Статьи</a> / <span id="cat"></span></div>
+      <span class="eyebrow" id="meta"></span>
+      <h1 style="font-size:clamp(34px,5vw,54px)" id="title"></h1>
+      <p class="muted" id="lead" style="font-size:18px;margin:0"></p>
+    </div>
+    <div id="cover" style="margin-bottom:40px"></div>
+
+    <div class="article__body">
+      <p>Натуральный камень почти никогда не бывает идеальным. Мелкие включения, неравномерный цвет и природный рисунок не брак, а «подпись» природы. Именно по ним проще всего отличить его от стекла или пластика.</p>
+      <h2>1. Температура</h2>
+      <p>Возьмите украшение в руку. Натуральный камень сначала холодный и нагревается медленно. Стекло и пластик почти сразу становятся тёплыми.</p>
+      <blockquote>«Камень не обязан быть идеальным. Он обязан быть настоящим».</blockquote>
+      <h2>2. Включения и рисунок</h2>
+      <p>Посмотрите на камень на свет. Пузырьки воздуха правильной круглой формы почти всегда выдают стекло. У натурального камня включения неровные: трещинки, «облачка», иглы.</p>
+
+      <div class="article__product" id="embed"></div>
+
+      <h2>3. Вес</h2>
+      <p>Камень заметно тяжелее пластика того же размера. С стеклом сравнить сложнее, поэтому этот способ лучше сочетать с остальными.</p>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:40px"><span class="tag">#аметист</span><span class="tag">#как выбрать</span><span class="tag">#натуральные камни</span></div>
+  </article>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Статьи</span><h2>Читайте также</h2></div></div>
+      <div class="grid grid--3" id="more"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const a = ODA.posts.find(x => x.id === ODA.qs("id")) || ODA.posts[0];
+  document.title = a.title + " — O.D.A";
+  document.getElementById("cat").textContent = a.cat;
+  document.getElementById("meta").textContent = `${a.cat} · ${a.date} · ${a.read}`;
+  document.getElementById("title").textContent = a.title;
+  document.getElementById("lead").textContent = a.excerpt;
+  document.getElementById("cover").innerHTML = ODA.ph(a.hex, "Обложка 16:9", "ph--wide");
+  const p = ODA.products[0];
+  document.getElementById("embed").innerHTML = `${ODA.ph(p.hex, "", "", p.id)}<div><div class="eyebrow">${p.stone}</div><div style="font-family:var(--font-display);font-size:24px">${p.name}</div><div>${ODA.money(p.price)}</div></div><a class="btn btn--sm" href="product.html?id=${p.id}">Смотреть</a>`;
+  document.getElementById("more").innerHTML = ODA.posts.filter(x => x.id !== a.id).slice(0, 3).map(ODA.postCard).join("");
+</script>
+</body>
+</html>

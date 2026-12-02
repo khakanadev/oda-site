@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Товар — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="products">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button>
+        <div><a class="muted" href="products.html" style="font-size:12px">← Товары</a><h1 id="ttl">Колье из лазурита</h1></div></div>
+      <div class="actions"><a class="btn-a" id="view" href="../product.html" target="_blank">Открыть на сайте ↗</a><button class="btn-a">Сохранить черновик</button><button class="btn-a btn-a--primary">Сохранить и опубликовать</button></div>
+    </div>
+
+    <div class="a-grid a-grid--main">
+      <div>
+        <div class="panel">
+          <h2>Фотографии <span class="muted" style="font-weight:400;font-size:12px">перетащите, чтобы изменить порядок · первое = обложка</span></h2>
+          <div class="uploader" id="photos"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Основное</h2>
+          <div class="a-field"><label class="req">Название</label><input class="a-input" id="name"><span class="hint">На сайте и в ВК как есть. Для Ozon/Авито заголовок собирается по шаблону: «Кольцо с аметистом, серебро 925, размер 17, натуральный камень» (можно поправить во вкладке площадки).</span></div>
+          <div class="a-grid a-grid--3" style="gap:12px">
+            <div class="a-field"><label class="req">Тип изделия</label><select class="a-input"><option>Кольцо</option><option>Комплект (кольцо + серьги)</option><option>Колье / ожерелье</option></select></div>
+            <div class="a-field"><label class="req">Камень</label><select class="a-input" id="stone"></select><span class="hint">Из справочника камней</span></div>
+            <div class="a-field"><label class="req">Цвет камня</label><select class="a-input"><option>Фиолетовый</option></select></div>
+            <div class="a-field"><label class="req">Фурнитура / металл</label><select class="a-input"><option>Серебро 925</option><option>Ювелирный сплав</option><option>Позолоченное серебро</option></select></div>
+            <div class="a-field"><label>Покрытие</label><select class="a-input"><option>Без покрытия</option><option>Родий</option><option>Позолота</option></select></div>
+            <div class="a-field"><label>Размер(ы) кольца</label><input class="a-input" value="17"></div>
+            <div class="a-field"><label>Размер камня, мм</label><input class="a-input" value="14 × 10"></div>
+            <div class="a-field"><label class="req">Вес изделия, г</label><input class="a-input" value="6,2"></div>
+            <div class="a-field"><label>Длина цепочки, см</label><input class="a-input" placeholder="для колье"></div>
+          </div>
+          <div class="a-field"><label class="req">Описание</label><textarea class="a-input" rows="5">Тёплый, глубокий оттенок камня с мягким природным рисунком. Оправа минималистичная: она не спорит с камнем, а подчёркивает его.</textarea><span class="hint">Блок «О камне» и «Уход» подтягиваются из справочника камней автоматически, их не нужно писать каждый раз.</span></div>
+          <div class="a-field"><label>Знаки зодиака</label><div class="chips" id="zod"></div><span class="hint">Заполнены по справочнику камня, можно изменить</span></div>
+        </div>
+
+        <div class="panel">
+          <h2>Цена и наличие</h2>
+          <div class="a-grid a-grid--3" style="gap:12px">
+            <div class="a-field"><label class="req">Цена, ₽</label><input class="a-input" id="price"></div>
+            <div class="a-field"><label>Старая цена, ₽</label><input class="a-input" placeholder="для акции"></div>
+            <div class="a-field"><label>Себестоимость, ₽</label><input class="a-input" placeholder="видно только вам"></div>
+            <div class="a-field"><label class="req">Статус</label><select class="a-input"><option>В наличии</option><option>Бронь</option><option>Продан</option><option>Черновик</option></select></div>
+            <div class="a-field"><label>Количество</label><input class="a-input" value="1"><span class="hint">Обычно 1: изделие уникальное</span></div>
+            <div class="a-field"><label>Артикул</label><input class="a-input" id="sku"></div>
+          </div>
+          <div class="a-field"><label>Наценка для площадок</label>
+            <div class="a-grid a-grid--3" style="gap:12px">
+              <div><span class="hint">Ozon (комиссия ~)</span><input class="a-input" value="+15%"></div>
+              <div><span class="hint">Авито</span><input class="a-input" value="+0%"></div>
+              <div><span class="hint">ВК</span><input class="a-input" value="+0%"></div>
+            </div>
+            <span class="hint">Цена на площадке = цена × (1 + наценка), округление до 100 ₽. Можно переопределить вручную во вкладке площадки.</span></div>
+        </div>
+
+        <div class="panel">
+          <h2>Площадки</h2>
+          <div class="a-tabs" id="ctabs">
+            <button class="active" data-t="vk">ВКонтакте</button><button data-t="ozon">Ozon</button><button data-t="avito">Авито</button><button data-t="seo">SEO сайта</button>
+          </div>
+          <div data-pane="vk">
+            <div class="switch"><span><b>Публиковать в ВК Маркете</b><br><span class="muted">Товар появится в разделе «Товары» сообщества</span></span><button class="toggle on"></button></div>
+            <div class="a-field" style="margin-top:12px"><label>Подборка (альбом) ВК</label><select class="a-input"><option>Кольца</option><option>Комплекты</option><option>Колье</option></select></div>
+            <div class="a-field"><label>Категория ВК</label><select class="a-input"><option>Украшения → Кольца</option></select></div>
+            <div class="switch"><span>Сделать пост на стене о новинке</span><button class="toggle"></button></div>
+            <div class="kv"><span>Статус</span><span><span class="st st--ok">Опубликован</span> · item_id 7712345</span><span>Ссылка</span><span><a class="gold" href="#">vk.ru/market-…?w=product-…</a></span></div>
+          </div>
+          <div data-pane="ozon" hidden>
+            <div class="switch"><span><b>Публиковать на Ozon</b><br><span class="muted">Схема FBS (храним сами, отгружаем по заказу)</span></span><button class="toggle on"></button></div>
+            <div class="a-grid a-grid--2" style="gap:12px;margin-top:12px">
+              <div class="a-field"><label class="req">Категория Ozon</label><input class="a-input" value="Украшения → Кольца → Кольцо"></div>
+              <div class="a-field"><label class="req">Тип</label><input class="a-input" value="Кольцо"></div>
+              <div class="a-field"><label class="req">Бренд</label><input class="a-input" value="O.D.A"></div>
+              <div class="a-field"><label class="req">Вставка / камень</label><input class="a-input" value="Аметист"></div>
+              <div class="a-field"><label class="req">Материал</label><input class="a-input" value="Серебро"></div>
+              <div class="a-field"><label>Проба</label><input class="a-input" value="925"></div>
+              <div class="a-field"><label class="req">Размер упаковки, мм</label><input class="a-input" value="80 × 80 × 40"></div>
+              <div class="a-field"><label class="req">Вес с упаковкой, г</label><input class="a-input" value="60"></div>
+              <div class="a-field"><label>Цена на Ozon, ₽</label><input class="a-input" value="9 000"></div>
+              <div class="a-field"><label>НДС</label><select class="a-input"><option>Не облагается</option></select></div>
+            </div>
+            <div class="kv"><span>Статус</span><span><span class="st st--ok">Продаётся</span> · offer_id VK8399250 · product_id 1234567</span></div>
+          </div>
+          <div data-pane="avito" hidden>
+            <div class="switch"><span><b>Публиковать на Авито</b><br><span class="muted">Через автозагрузку (XML-фид обновляется по расписанию)</span></span><button class="toggle on"></button></div>
+            <div class="a-grid a-grid--2" style="gap:12px;margin-top:12px">
+              <div class="a-field"><label class="req">Категория</label><input class="a-input" value="Личные вещи → Часы и украшения → Ювелирные изделия"></div>
+              <div class="a-field"><label class="req">Состояние</label><select class="a-input"><option>Новое</option></select></div>
+              <div class="a-field"><label class="req">Адрес / город</label><input class="a-input" value="Калининград"></div>
+              <div class="a-field"><label>Авито Доставка</label><select class="a-input"><option>Включена</option><option>Только самовывоз</option></select></div>
+              <div class="a-field"><label>Заголовок (до 50 символов)</label><input class="a-input" value="Кольцо с аметистом, серебро 925, р.17"></div>
+              <div class="a-field"><label>Цена на Авито, ₽</label><input class="a-input" value="3 600"></div>
+            </div>
+            <div class="kv"><span>Статус</span><span><span class="st st--warn">Ждёт следующей выгрузки фида (через 34 мин)</span></span></div>
+          </div>
+          <div data-pane="seo" hidden>
+            <div class="a-field"><label>URL</label><input class="a-input" value="/catalog/koltsa/koltso-sumerki-ametist"></div>
+            <div class="a-field"><label>Title</label><input class="a-input" value="Колье из натурального лазурита — купить | O.D.A"></div>
+            <div class="a-field"><label>Description</label><textarea class="a-input" rows="2">Кольцо из серебра 925 с натуральным аметистом. Единственный экземпляр. Доставка по России.</textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h2>Публикация</h2>
+          <div class="switch"><span><span class="ch ch--site">С</span> Сайт</span><span class="st st--ok">Опубликован</span></div>
+          <div class="switch"><span><span class="ch ch--vk">ВК</span> ВКонтакте</span><span class="st st--ok">Опубликован</span></div>
+          <div class="switch"><span><span class="ch ch--ozon">OZ</span> Ozon</span><span class="st st--ok">Продаётся</span></div>
+          <div class="switch"><span><span class="ch ch--avito">АВ</span> Авито</span><span class="st st--warn">В очереди</span></div>
+          <button class="btn btn--gold btn--block" style="margin-top:12px">✓ Отметить «Продано»</button>
+          <p class="muted" style="font-size:12px;margin:8px 0 0">Снимет товар со всех площадок. Если продано на площадке, статус поменяется сам.</p>
+        </div>
+        <div class="panel">
+          <h2>История</h2>
+          <div class="log">
+            <div><span class="t">02.12 14:20</span><b>OZON</b><span>остаток 1, цена 9 000</span></div>
+            <div><span class="t">02.12 14:19</span><b>VK</b><span>market.edit OK</span></div>
+            <div><span class="t">02.12 14:19</span><b>САЙТ</b><span>цена 3 600 (была 3 900)</span></div>
+            <div><span class="t">01.12 10:02</span><b>AVITO</b><span>объявление активно</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Предпросмотр карточки</h2>
+          <div id="preview"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const isNew = ODA.qs("new");
+  const p = ODA.byId(ODA.qs("id")) || ODA.products[0];
+  document.getElementById("ttl").textContent = isNew ? "Новый товар" : p.name;
+  document.getElementById("view").href = "../product.html?id=" + p.id;
+  document.getElementById("name").value = isNew ? "" : p.name;
+  document.getElementById("price").value = isNew ? "" : p.price;
+  document.getElementById("sku").value = isNew ? "VK-NEW" : p.id.toUpperCase();
+  document.getElementById("stone").innerHTML = [...new Set(ODA.products.map(x => x.stone))].map(s => `<option ${s === p.stone ? "selected" : ""}>${s}</option>`).join("");
+  document.getElementById("zod").innerHTML = ODA.zodiac.map(z => `<button class="chip ${p.zodiac.includes(z.id) && !isNew ? "active" : ""}" onclick="this.classList.toggle('active')">${z.sym}&#xFE0E; ${z.name}</button>`).join("");
+  document.getElementById("photos").innerHTML = (isNew ? [] : ["", "-2", "-3", "-4"]).map(s => ODA.ph(p.hex, "", "", p.id + s)).join("") + '<div class="add">+ Добавить<br>фото / видео</div>';
+  document.getElementById("preview").innerHTML = isNew ? '<p class="muted">Заполните поля</p>' : ODA.card(p).replace("<a ", "<div ").replace(/<\/a>\s*$/, "</div>");
+  document.querySelectorAll("#ctabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#ctabs button").forEach(x => x.classList.toggle("active", x === b));
+    document.querySelectorAll("[data-pane]").forEach(x => x.hidden = x.dataset.pane !== b.dataset.t);
+  });
+</script>
+</body>
+</html>

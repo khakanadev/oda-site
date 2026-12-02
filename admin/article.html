@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор статьи — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="articles">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button>
+        <div><a class="muted" href="articles.html" style="font-size:12px">← Статьи</a><h1>Редактор материала</h1></div></div>
+      <div class="actions"><button class="btn-a">Предпросмотр</button><button class="btn-a">Сохранить черновик</button><button class="btn-a btn-a--primary">Опубликовать</button></div>
+    </div>
+    <div class="a-grid a-grid--main">
+      <div class="panel">
+        <div class="a-field"><input class="a-input" style="font-family:var(--font-display);font-size:30px;border:0;padding:0" value="Как отличить натуральный камень от стекла и пластика"></div>
+        <div class="a-field"><textarea class="a-input" rows="2" placeholder="Анонс (виден в списке и в посте ВК)">Пять простых проверок, которые можно сделать дома: вес, температура, включения, царапина и свет.</textarea></div>
+        <div class="editor-bar"><button><b>B</b></button><button><i>I</i></button><button>H2</button><button>H3</button><button>❝ Цитата</button><button>• Список</button><button>🖼 Фото</button><button>▦ Галерея</button><button>◆ Товар</button><button>◆◆ Подборка товаров</button><button>◇ Камень</button><button>🔗</button></div>
+        <div class="editor" contenteditable="true">
+          <p>Натуральный камень почти никогда не бывает идеальным. Мелкие включения, неравномерный цвет и природный рисунок не брак, а «подпись» природы.</p>
+          <h2>1. Температура</h2>
+          <p>Возьмите украшение в руку. Натуральный камень сначала холодный и нагревается медленно…</p>
+          <div class="embed-block" contenteditable="false" id="emb"></div>
+          <h2>2. Включения и рисунок</h2>
+          <p>Посмотрите на камень на свет…</p>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <h2>Публикация</h2>
+          <div class="a-field"><label>Рубрика</label><select class="a-input"><option>Статьи</option><option>Подборки</option><option>Гороскоп</option><option>Уход</option></select></div>
+          <div class="a-field"><label>Дата публикации</label><input class="a-input" value="Сразу"></div>
+          <div class="switch"><span><span class="ch ch--site">С</span> На сайте</span><button class="toggle on"></button></div>
+          <div class="switch"><span><span class="ch ch--vk">ВК</span> Пост в группе ВК</span><button class="toggle on"></button></div>
+          <div class="a-field" style="margin-top:12px"><label>Текст поста ВК</label><textarea class="a-input" rows="4">Как отличить натуральный камень от подделки? Пять простых проверок 👇
+Читать: oda-stones.ru/journal/…</textarea><span class="hint">По умолчанию: анонс + ссылка. Обложка прикрепляется к посту.</span></div>
+        </div>
+        <div class="panel">
+          <h2>Обложка</h2><div id="cover"></div>
+        </div>
+        <div class="panel">
+          <h2>Связи и SEO</h2>
+          <div class="a-field"><label>Камни (теги)</label><input class="a-input" value="Аметист, Горный хрусталь"></div>
+          <div class="a-field"><label>Знаки зодиака</label><input class="a-input" placeholder="для гороскопа"></div>
+          <div class="a-field"><label>URL</label><input class="a-input" value="/journal/kak-otlichit-naturalnyj-kamen"></div>
+          <div class="a-field"><label>Title / Description</label><input class="a-input" value="Как отличить натуральный камень — 5 проверок | O.D.A"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const p = ODA.products[0];
+  document.getElementById("emb").innerHTML = `${ODA.ph(p.hex, "", "", p.id)}<div><b>Блок «Товар»</b>: ${p.name} · ${ODA.money(p.price)}<br><span class="muted">На сайте — карточка с кнопкой «Смотреть». Если товар продан, блок показывает «Нашло владельца».</span></div>`;
+  document.getElementById("cover").innerHTML = ODA.ph("#6B4C9A", "16:9, мин. 1600px", "ph--wide");
+</script>
+</body>
+</html>

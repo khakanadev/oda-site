@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каналы продаж — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="channels">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Каналы продаж</h1></div>
+      <div class="actions"><button class="btn-a">↻ Синхронизировать всё сейчас</button></div>
+    </div>
+
+    <div class="a-grid a-grid--3">
+      <!-- VK -->
+      <div class="panel chan-card">
+        <header><span class="ch ch--vk">ВК</span><div><b>ВКонтакте</b><div class="muted" style="font-size:12px">vk.ru/oda_39 · Товары + стена</div></div><span style="margin-left:auto" class="st st--ok">Подключено</span></header>
+        <div class="kv">
+          <span>Ключ сообщества</span><span>••••••a91f <span class="st st--ok">заказы, Callback</span></span>
+          <span>Ключ пользователя</span><span>права <code>market, wall</code> <span class="st st--warn">ждёт одобрения VK</span></span>
+          <span>Режим товаров</span><span><select class="a-input"><option>API (market.add/edit)</option><option>YML-файл (резерв)</option><option>Через МойСклад</option></select></span>
+          <span>Callback URL</span><span><code>https://oda…/api/vk/callback</code></span>
+          <span>Подборки</span><span>Кольца · Комплекты · Колье (сопоставлены)</span>
+          <span>Товаров</span><span>10 активно · 2 скрыто (проданы)</span>
+        </div>
+        <div class="switch"><span>Автопост статей на стену</span><button class="toggle on"></button></div>
+        <div class="switch"><span>Пост о новинке при публикации товара</span><button class="toggle"></button></div>
+      </div>
+
+      <!-- OZON -->
+      <div class="panel chan-card">
+        <header><span class="ch ch--ozon">OZ</span><div><b>Ozon</b><div class="muted" style="font-size:12px">Seller API · схема FBS</div></div><span style="margin-left:auto" class="st st--ok">Подключено</span></header>
+        <div class="kv">
+          <span>Client-Id</span><span>1234567</span>
+          <span>Api-Key</span><span>••••••••3c2e</span>
+          <span>Склад FBS</span><span><select class="a-input"><option>Калининград, дом (warehouse_id 1020…)</option></select></span>
+          <span>Push-уведомления</span><span><span class="st st--ok">NEW_POSTING, POSTING_CANCELLED</span></span>
+          <span>Опрос заказов</span><span>каждые 10 мин</span>
+          <span>Наценка</span><span>+15% к цене сайта</span>
+          <span>Категории</span><span>Бижутерия → Кольца / Комплекты / Колье</span>
+        </div>
+        <div class="switch"><span>Публиковать изделия с серебром</span><button class="toggle"></button></div>
+      </div>
+
+      <!-- AVITO -->
+      <div class="panel chan-card">
+        <header><span class="ch ch--avito">АВ</span><div><b>Авито</b><div class="muted" style="font-size:12px">Автозагрузка (XML) + API v4</div></div><span style="margin-left:auto" class="st st--warn">1 ошибка</span></header>
+        <div class="kv">
+          <span>client_id / secret</span><span>••••••7b1 / ••••••</span>
+          <span>Ссылка на фид</span><span><code>https://oda…/feeds/avito.xml</code> <button class="btn-a" style="padding:2px 8px">копировать</button></span>
+          <span>Последняя загрузка</span><span>сегодня 14:00 · 9 OK, 1 отклонено</span>
+          <span>Принудительная загрузка</span><span>не чаще 1 раза в час · след. доступна в 15:00</span>
+          <span>Подписка</span><span>«Расширенный» (нужна для автозагрузки)</span>
+          <span>Адрес объявлений</span><span>Калининград</span>
+        </div>
+        <div class="switch"><span>Авито Доставка</span><button class="toggle on"></button></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>Правила синхронизации</h2>
+      <div class="a-table-wrap"><table class="a-table">
+        <tr><th>Событие на сайте</th><th>ВКонтакте</th><th>Ozon</th><th>Авито</th></tr>
+        <tr><td><b>Товар опубликован</b></td><td>фото → market.add → в подборку</td><td>product/import → остаток 1</td><td>добавить в фид → запуск загрузки</td></tr>
+        <tr><td><b>Изменены данные / цена</b></td><td>market.edit</td><td>product/import, import/prices</td><td>обновить фид</td></tr>
+        <tr><td><b>Продано / бронь</b></td><td>stock_amount = 0</td><td>остаток 0 → в архив</td><td>DateEnd = сегодня, убрать из фида</td></tr>
+        <tr><td><b>Возврат в продажу</b></td><td>stock_amount = 1</td><td>из архива → остаток 1</td><td>вернуть в фид</td></tr>
+        <tr><td><b>Заказ на площадке</b></td><td colspan="3">Товар на сайте → «Бронь», снять со всех остальных площадок (высокий приоритет), уведомить в Telegram. Повторный заказ того же изделия → «Конфликт» в журнале.</td></tr>
+      </table></div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О бренде и покупателям — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="info">
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / О бренде</div>
+    <h1 style="font-size:clamp(36px,5vw,56px)">О бренде</h1>
+  </div>
+
+  <div class="info">
+    <nav>
+      <a href="#about">О бренде</a><a href="#custom">Индивидуальный заказ</a><a href="#delivery">Доставка</a><a href="#payment">Оплата</a>
+      <a href="#returns">Обмен и возврат</a><a href="#sizes">Размер кольца</a><a href="#care">Уход</a><a href="#contacts">Контакты</a>
+      <a href="#offer">Оферта</a><a href="#privacy">Конфиденциальность</a>
+    </nav>
+    <div>
+      <section id="about">
+        <h2>O.D.A — украшения с натуральными камнями</h2>
+        <div id="about-media" style="margin-bottom:24px"></div>
+        <p>Мы делаем украшения из натуральных камней и не гонимся за трендами. Каждый камень подбираем вручную, поэтому двух одинаковых изделий не бывает.</p>
+        <p>Название и история бренда — текст предоставляет заказчик.</p>
+      </section>
+
+      <section id="custom">
+        <h2>Индивидуальный заказ</h2>
+        <p>Понравилось изделие, которое уже нашло владельца? Хотите кольцо с камнем своего знака? Опишите идею, и мы подберём камень.</p>
+        <form style="display:grid;gap:14px;max-width:520px" onsubmit="event.preventDefault();this.innerHTML='<p>Заявка отправлена. Ответим в течение дня.</p>'">
+          <div class="form-row"><input class="input" placeholder="Имя" required><input class="input" placeholder="Телефон или ВК" required></div>
+          <textarea class="input" rows="3" placeholder="Какое украшение и камень хотите?"></textarea>
+          <button class="btn" style="width:max-content">Отправить заявку</button>
+        </form>
+      </section>
+
+      <section id="delivery">
+        <h2>Доставка</h2>
+        <table class="table">
+          <tr><th>Способ</th><th>Срок</th><th>Стоимость</th></tr>
+          <tr><td>СДЭК, пункт выдачи</td><td>2–5 дней</td><td>Бесплатно от 5 000 ₽</td></tr>
+          <tr><td>СДЭК, курьер</td><td>2–5 дней</td><td>390 ₽</td></tr>
+          <tr><td>Почта России</td><td>4–10 дней</td><td>Бесплатно от 5 000 ₽</td></tr>
+          <tr><td>Самовывоз</td><td>По договорённости</td><td>Бесплатно</td></tr>
+        </table>
+        <p>Отправляем в течение 1–2 рабочих дней после оплаты. Каждое изделие — в подарочном футляре.</p>
+      </section>
+
+      <section id="payment">
+        <h2>Оплата</h2>
+        <p>Банковской картой (Мир, Visa, Mastercard) или через СБП на сайте. Электронный чек приходит на e-mail. Оплата безопасна: данные карты вводятся на странице платёжного сервиса.</p>
+      </section>
+
+      <section id="returns">
+        <h2>Обмен и возврат</h2>
+        <p>Вернуть изделие надлежащего качества можно в течение 14 дней, если оно не было в употреблении и сохранены упаковка и ярлыки. Деньги возвращаем на карту в течение 10 дней.</p>
+      </section>
+
+      <section id="sizes">
+        <h2>Как узнать размер кольца</h2>
+        <p>Размер кольца равен внутреннему диаметру в миллиметрах. Измерьте подходящее кольцо линейкой или оберните палец ниткой и разделите длину на 3,14.</p>
+        <table class="table">
+          <tr><th>Обхват, мм</th><th>49</th><th>51</th><th>52</th><th>53</th><th>55</th><th>57</th><th>58</th><th>60</th></tr>
+          <tr><td>Размер</td><td>15,5</td><td>16</td><td>16,5</td><td>17</td><td>17,5</td><td>18</td><td>18,5</td><td>19</td></tr>
+        </table>
+      </section>
+
+      <section id="care">
+        <h2>Уход за камнями</h2>
+        <p>Мягкие камни (бирюза, малахит, янтарь, жемчуг) боятся воды, солнца, парфюма и ударов. Твёрдые (кварцы, топаз, гранат) выдерживают больше, но тоже не любят химию. Снимайте украшения перед спортом и уборкой и храните отдельно в мягком мешочке.</p>
+      </section>
+
+      <section id="contacts">
+        <h2>Контакты</h2>
+        <p>ВКонтакте: <a class="gold" href="https://vk.ru/oda_39">vk.ru/oda_39</a><br>Телефон / Telegram: +7 (___) ___-__-__<br>E-mail: hello@oda-stones.ru (пример)</p>
+        <p>ИП [ФИО], ИНН [—], ОГРНИП [—]</p>
+      </section>
+
+      <section id="offer"><h2>Публичная оферта</h2><p>Текст оферты: стороны, предмет, порядок оформления и оплаты, доставка, возврат, ответственность. Готовит заказчик или юрист.</p></section>
+      <section id="privacy" style="border:0"><h2>Политика конфиденциальности</h2><p>Обязательна по 152-ФЗ: сайт собирает имя, телефон, e-mail и адрес. Нужны согласие в формах и уведомление в Роскомнадзор об обработке ПДн.</p></section>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>document.getElementById("about-media").innerHTML = ODA.ph("#7A4E2C", "Фото мастера / мастерской", "ph--wide", "about-wide");</script>
+</body>
+</html>

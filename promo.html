@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акции — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="promo">
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Акции</div>
+    <h1 style="font-size:clamp(36px,5vw,56px)">Акции</h1>
+    <p>Действующие предложения и промокоды. Подпишитесь на рассылку, чтобы узнавать о закрытых акциях первыми.</p>
+  </div>
+
+  <section style="padding:40px 0;display:grid;gap:32px">
+    <div class="promo-banner">
+      <div class="promo-banner__text">
+        <span class="eyebrow">1 — 31 декабря</span>
+        <h2>−10% на второе украшение</h2>
+        <p style="margin:0;color:#BFB6A3">При покупке двух изделий скидка 10% на изделие с меньшей ценой. Не суммируется с другими акциями.</p>
+        <span class="promo-code">ODA2026</span>
+      </div>
+      <div id="m1"></div>
+    </div>
+    <div class="grid grid--2">
+      <div class="stone-card" style="padding:32px"><span class="eyebrow">Постоянно</span><h3>Камень месяца: −15%</h3><p>Каждый месяц выбираем один камень. В декабре это лабрадорит: скидка на все изделия с ним.</p><a class="link-more" style="width:max-content" href="catalog.html?stone=labradorite">Смотреть изделия</a></div>
+      <div class="stone-card" style="padding:32px"><span class="eyebrow">В день рождения</span><h3>Подарок к празднику</h3><p>Неделя до и после дня рождения: −10% и бесплатная гравировка открытки. Нужен e-mail в рассылке.</p><a class="link-more" style="width:max-content" href="#">Подписаться</a></div>
+    </div>
+  </section>
+
+  <section style="padding:24px 0 88px">
+    <div class="section-head"><div><span class="eyebrow">Товары по акции</span><h2>Со скидкой сейчас</h2></div></div>
+    <div class="grid grid--4" id="sale"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById("m1").innerHTML = ODA.ph("#C9A45C", "Баннер акции");
+  document.getElementById("sale").innerHTML = ODA.products.filter(p => p.oldPrice).map(ODA.card).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статьи — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="journal">
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Статьи</div>
+    <h1 style="font-size:clamp(36px,5vw,56px)">Статьи</h1>
+    <p>Статьи о камнях, подборки украшений, гороскоп и советы по уходу.</p>
+    <div class="cat-tabs" id="tabs"></div>
+  </div>
+
+  <section style="padding:40px 0">
+    <a class="split" href="article.html?id=a1" style="gap:48px">
+      <div id="featured-media"></div>
+      <div class="split__text">
+        <span class="eyebrow">Главный материал</span>
+        <h2>Как отличить натуральный камень от стекла и пластика</h2>
+        <p>Пять простых проверок, которые можно сделать дома: вес, температура, включения, царапина и свет. И почему у натурального камня почти всегда есть «несовершенства».</p>
+        <div class="post__meta"><span class="gold">Статьи</span><span>28 ноября</span><span>7 мин</span></div>
+      </div>
+    </a>
+  </section>
+
+  <section style="padding:24px 0 88px">
+    <div class="grid grid--3" id="posts"></div>
+  </section>
+
+  <section class="section section--alt" id="collections" style="margin:0 calc(-1 * var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)">
+    <div class="section-head"><div><span class="eyebrow">Подборки</span><h2>Собрали за вас</h2></div></div>
+    <div class="grid grid--3" id="cols"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById("featured-media").innerHTML = ODA.ph("#6B4C9A", "Обложка 4:3", "ph--wide");
+  const cats = ["Все", "Статьи", "Подборки", "Гороскоп", "Уход"];
+  let cur = "Все";
+  function render() {
+    document.getElementById("tabs").innerHTML = cats.map(c => `<button class="chip ${c === cur ? "active" : ""}" onclick="cur='${c}';render()">${c}</button>`).join("");
+    document.getElementById("posts").innerHTML = ODA.posts.filter(p => cur === "Все" || p.cat === cur).map(ODA.postCard).join("");
+  }
+  render();
+  const cols = [["Под цвет глаз", "#3AA6A0", 6], ["Камни огненных знаков", "#C2652B", 5], ["Подарок до 8 000 ₽", "#D19A2E", 9]];
+  document.getElementById("cols").innerHTML = cols.map(([t, h, n]) => `<a class="cat-tile" href="catalog.html">${ODA.ph(h)}<div class="cat-tile__label"><h3 style="font-size:26px">${t}</h3><span>${n} изделий →</span></div></a>`).join("");
+</script>
+</body>
+</html>

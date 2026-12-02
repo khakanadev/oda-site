@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Камни и знаки зодиака — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="stones">
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Камни и знаки</div>
+    <h1 style="font-size:clamp(36px,5vw,56px)">Энциклопедия камней</h1>
+    <p>Цвет, твёрдость, месторождения и уход для каждого камня, с которым мы работаем. Соответствия знакам зодиака даны по астрологической традиции: источники в них расходятся.</p>
+  </div>
+
+  <!-- ЗОДИАК -->
+  <section style="padding:48px 0" id="zodiac">
+    <div class="section-head"><div><span class="eyebrow">Астрологическая традиция</span><h2>Ваш знак — ваш камень</h2></div></div>
+    <div class="zodiac" id="zgrid"></div>
+    <div id="zres" style="margin-top:28px"></div>
+  </section>
+
+  <!-- ЭНЦИКЛОПЕДИЯ -->
+  <section style="padding:24px 0 88px" id="encyclopedia">
+    <div class="toolbar">
+      <div class="chips" id="groups"></div>
+      <input class="input" id="q" placeholder="Найти камень" style="max-width:260px">
+    </div>
+    <div class="grid grid--3" id="stones"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const S = ODA.stones, byId = id => S.find(s => s.id === id);
+  let curZ = null, curG = "Все";
+
+  document.getElementById("zgrid").innerHTML = ODA.zodiac.map(z => `<a href="#zodiac" data-z="${z.id}">
+    <span class="zodiac__sym">${z.sym}&#xFE0E;</span><span class="zodiac__name">${z.name}</span><span class="zodiac__dates">${z.dates} · ${z.el}</span></a>`).join("");
+  document.querySelectorAll("[data-z]").forEach(a => a.onclick = e => { e.preventDefault(); curZ = a.dataset.z; renderZ(); });
+
+  function renderZ() {
+    document.querySelectorAll("[data-z]").forEach(a => a.classList.toggle("active", a.dataset.z === curZ));
+    if (!curZ) return;
+    const z = ODA.zodiac.find(x => x.id === curZ);
+    const st = (ODA.zodiacStones[curZ] || []).map(byId).filter(Boolean);
+    const prods = ODA.products.filter(p => p.status !== "sold" && p.zodiac.includes(curZ));
+    document.getElementById("zres").innerHTML = `
+      <div class="split" style="align-items:start;gap:40px">
+        <div class="split__text">
+          <span class="eyebrow">${z.dates} · стихия ${z.el}</span>
+          <h2>${z.sym}&#xFE0E; ${z.name}</h2>
+          <p>Камни, которые традиционно связывают со знаком:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">${st.map(s => `<a class="tag tag--gold" href="#${s.id}">${s.name}</a>`).join("")}</div>
+          <a class="btn" style="width:max-content" href="catalog.html?zodiac=${z.id}">Украшения для знака (${prods.length})</a>
+        </div>
+        <div class="grid grid--2">${prods.slice(0, 2).map(ODA.card).join("") || '<p class="muted">Сейчас нет изделий в наличии, но можно сделать на заказ.</p>'}</div>
+      </div>`;
+  }
+
+  const groups = ["Все", ...new Set(S.map(s => s.group))];
+  function render() {
+    document.getElementById("groups").innerHTML = groups.map(g => `<button class="chip ${g === curG ? "active" : ""}" onclick="curG='${g}';render()">${g}</button>`).join("");
+    const q = document.getElementById("q").value.toLowerCase();
+    document.getElementById("stones").innerHTML = S.filter(s => (curG === "Все" || s.group === curG) && s.name.toLowerCase().includes(q)).map(s => `
+      <div class="stone-card" id="${s.id}">
+        ${ODA.ph(s.hex)}
+        <h3>${s.name}</h3>
+        <div class="stone-meta"><span class="tag">${s.group}</span><span class="tag">Моос ${s.mohs}</span></div>
+        <p>${s.desc}</p>
+        <p><b style="color:var(--text)">Цвета:</b> ${s.colors.join(", ")}</p>
+        <p><b style="color:var(--text)">Месторождения:</b> ${s.origin}</p>
+        <p><b style="color:var(--text)">Знаки:</b> ${s.zodiac.length ? "" : "—"}${s.zodiac.map(id => { const z = ODA.zodiac.find(x => x.id === id); return z ? z.sym + "︎ " + z.name : id; }).join(", ")}</p>
+        <details><summary class="gold" style="cursor:pointer;font-size:13px">Уход</summary><p style="margin-top:8px">${s.care}</p></details>
+        <a class="link-more" style="width:max-content" href="catalog.html?stone=${s.id}">Изделия с камнем</a>
+      </div>`).join("");
+  }
+  document.getElementById("q").oninput = render;
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O.D.A — украшения из натуральных камней</title>
+  <meta name="description" content="Кольца, комплекты и колье из натуральных камней. Каждое изделие — в единственном экземпляре.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="home">
+<div id="site-header"></div>
+
+<main>
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <span class="eyebrow">Новая коллекция · Зима 2026</span>
+        <h1>Камень, который<br>останется с вами</h1>
+        <p>Браслеты, колье, кулоны и кольца из натуральных камней. Мы не повторяем изделия: каждое существует в единственном экземпляре.</p>
+        <div class="hero__actions">
+          <a href="catalog.html" class="btn">Смотреть каталог</a>
+          <a href="stones.html#zodiac" class="btn btn--ghost">Камень по знаку</a>
+        </div>
+        <div class="hero__meta">
+          <div><b>30+</b><span>видов камней</span></div>
+          <div><b>1 из 1</b><span>каждое изделие</span></div>
+          <div><b>от 1 600 ₽</b><span>браслеты и кулоны</span></div>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="hero__frame" id="hero-media"></div>
+        <a class="hero__card" id="hero-card" href="#"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. КАТЕГОРИИ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Каталог</span><h2>Выберите украшение</h2></div>
+        <a class="link-more" href="catalog.html">Весь каталог</a>
+      </div>
+      <div class="grid grid--4" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- 2b. ПАЛИТРА КАМНЕЙ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Камни в наличии</span><h2>Выберите по камню</h2></div>
+        <a class="link-more" href="stones.html">Энциклопедия камней</a>
+      </div>
+      <div class="palette" id="palette"></div>
+    </div>
+  </section>
+
+  <!-- 2c. КАМЕНЬ К ОБРАЗУ -->
+  <section class="section section--alt">
+    <div class="container split">
+      <div class="split__text">
+        <span class="eyebrow">Новое · Подбор по фото</span>
+        <h2>Камень к вашему образу</h2>
+        <p>Загрузите фото платья, свитера или пальто — сайт определит цвета и подскажет камни: в тон, на контрасте или спокойную классику. Фото никуда не отправляется: всё происходит прямо в браузере.</p>
+        
+        <a href="look.html" class="btn" style="width:max-content">Подобрать камень</a>
+      </div>
+      <div class="look-visual" id="look-visual"></div>
+    </div>
+  </section>
+
+  <!-- 3. НОВИНКИ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Только что из мастерской</span><h2>Новинки</h2></div>
+        <a class="link-more" href="catalog.html?sort=new">Все новинки</a>
+      </div>
+      <div class="grid grid--4" id="new"></div>
+    </div>
+  </section>
+
+  <!-- 4. ЦЕННОСТЬ КАМНЯ -->
+  <section class="section">
+    <div class="container split">
+      <div id="value-media"></div>
+      <div class="split__text">
+        <span class="eyebrow">Почему O.D.A</span>
+        <h2>Ценность — в камне,<br>а не в тренде</h2>
+        <p>Мы отбираем камни вручную: смотрим на цвет, рисунок и включения. Поэтому двух одинаковых украшений у нас не бывает. Вы получаете вещь, которую можно носить годами и передать дальше.</p>
+        <p>К каждому изделию — карточка камня: происхождение, свойства, уход.</p>
+        <div class="facts">
+          <div><b>100%</b><span>натуральные камни</span></div>
+          <div><b>925</b><span>серебро в части изделий</span></div>
+          <div><b>14 дней</b><span>на возврат</span></div>
+        </div>
+        <a href="info.html" class="btn btn--ghost" style="width:max-content">О бренде</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ЗНАКИ ЗОДИАКА -->
+  <section class="section section--alt" id="zodiac-block">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Астрологическая традиция</span><h2>Камень по знаку зодиака</h2>
+          <p class="muted">Выберите свой знак — покажем камни, которые традиционно с ним связывают, и украшения с ними в наличии.</p></div>
+        <a class="link-more" href="stones.html#zodiac">Таблица соответствий</a>
+      </div>
+      <div class="zodiac" id="zodiac"></div>
+    </div>
+  </section>
+
+  <!-- 6. АКЦИЯ -->
+  <section class="section">
+    <div class="container">
+      <div class="promo-banner">
+        <div class="promo-banner__text">
+          <span class="eyebrow">До 31 декабря</span>
+          <h2>−10% на второе украшение</h2>
+          <p style="margin:0;color:#BFB6A3">Соберите подарок себе и близким. Скидка применяется к изделию с меньшей ценой.</p>
+          <span class="promo-code">ODA2026</span>
+          <a href="promo.html" class="btn btn--gold" style="width:max-content">Все акции</a>
+        </div>
+        <div id="promo-media"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ЖУРНАЛ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Статьи</span><h2>Статьи и подборки</h2></div>
+        <a class="link-more" href="journal.html">Все материалы</a>
+      </div>
+      <div class="grid grid--3" id="posts"></div>
+    </div>
+  </section>
+
+  <!-- 8. ПРЕИМУЩЕСТВА -->
+  <section class="section">
+    <div class="container benefits">
+      <div class="benefit"><div class="benefit__icon">◆</div><h4>Единственный экземпляр</h4><p>Каждое изделие сделано с конкретным камнем и не повторяется.</p></div>
+      <div class="benefit"><div class="benefit__icon">✦</div><h4>Подарочная упаковка</h4><p>Футляр, карточка камня и открытка с вашим текстом — бесплатно.</p></div>
+      <div class="benefit"><div class="benefit__icon">↺</div><h4>Обмен и возврат</h4><p>14 дней на возврат, бесплатная подгонка размера кольца.</p></div>
+      <div class="benefit"><div class="benefit__icon">➝</div><h4>Доставка по России</h4><p>СДЭК, Почта России, бесплатно от 5 000 ₽.</p></div>
+    </div>
+  </section>
+
+  <!-- 9. ВК-ЛЕНТА -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">ВКонтакте</span><h2>Живые фото и отзывы</h2></div>
+        <a class="link-more" href="https://vk.ru/oda_39" target="_blank" rel="noopener">Наша группа</a>
+      </div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+  const heroP = ODA.byId("vk8374968");
+  $("#hero-media").innerHTML = ODA.ph(heroP.hex, "", "", heroP.id);
+  $("#hero-card").href = "product.html?id=" + heroP.id;
+  $("#hero-card").innerHTML = `${ODA.ph(heroP.hex, "", "", heroP.id + "-2")}<div class="hc-text"><span class="eyebrow">${heroP.stone}</span><b>${heroP.name}</b><span>${ODA.money(heroP.price)}</span></div>`;
+  $("#value-media").innerHTML = ODA.ph("#24508F", "", "", "vk8399250-2");
+  $("#promo-media").innerHTML = ODA.ph("#C9A45C", "", "", "vk8045629");
+
+  const counts = t => ODA.products.filter(p => p.type === t && p.status === "available").length;
+  const types = Object.entries(ODA.types).filter(([k]) => ODA.products.some(p => p.type === k));
+  $("#cats").innerHTML = types.map(([k, t]) => { const first = ODA.products.find(p => p.type === k); return `
+    <a class="cat-tile" href="catalog.html?type=${k}">${ODA.ph(first.hex, "", "", first.id)}
+      <div class="cat-tile__label"><h3>${t.name}</h3><span>${counts(k)} в наличии →</span></div></a>`; }).join("");
+
+  $("#palette").innerHTML = ODA.stones.filter(st => ODA.products.some(p => p.stoneId === st.id)).slice(0, 14).map(st => `<a href="catalog.html?stone=${st.id}" class="palette__item"><span class="palette__dot" style="--stone:${st.hex}"></span><span>${st.name}</span></a>`).join("");
+  const looks = [["Тёмно-синее платье", "#1F2E4D", ["moonstone", "rock_crystal", "citrine", "lapis"]], ["Бежевый свитер", "#D8C3A5", ["tiger_eye", "amber", "ammonite", "jasper"]], ["Зелёное пальто", "#2F6B4F", ["nephrite", "rhodonite", "rose_quartz", "aventurine"]]];
+  const stoneHex = id => (ODA.stones.find(s => s.id === id) || { hex: "#C9CFD6" }).hex;
+  $("#look-visual").innerHTML = looks.map(([n, c, st]) => `<a class="look-row" href="look.html?color=${c.slice(1)}"><span class="look-row__outfit" style="background:${c}"></span><span class="look-row__arrow">→</span>${st.map(id => `<span class="palette__dot" style="--stone:${stoneHex(id)}"></span>`).join("")}<span class="look-row__name">${n}</span></a>`).join("");
+  $("#new").innerHTML = ODA.products.filter(p => p.status === "available").slice(0, 4).map(ODA.card).join("");
+  $("#zodiac").innerHTML = ODA.zodiac.map(z => `<a href="catalog.html?zodiac=${z.id}">
+    <span class="zodiac__sym">${z.sym}&#xFE0E;</span><span class="zodiac__name">${z.name}</span><span class="zodiac__dates">${z.dates}</span></a>`).join("");
+  $("#posts").innerHTML = ODA.posts.slice(0, 3).map(ODA.postCard).join("");
+  $("#feed").innerHTML = ODA.products.slice(6, 12).map(p => ODA.ph(p.hex, "", "ph--square", p.id)).join("");
+</script>
+</body>
+</html>

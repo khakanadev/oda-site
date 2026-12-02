@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройки — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="settings">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Настройки</h1></div>
+      <div class="actions"><button class="btn-a btn-a--primary">Сохранить</button></div>
+    </div>
+
+    <div class="a-grid a-grid--2">
+      <div class="panel"><h2>Продавец и налоги</h2>
+        <div class="a-field"><label class="req">Статус</label><select class="a-input"><option>ИП на УСН / АУСН</option><option>Самозанятый (НПД)</option><option>ИП + регистрация в ГИИС ДМДК</option><option>ООО</option></select><span class="hint">От статуса зависит: чеки (Мой налог / онлайн-касса), доступность Авито-автозагрузки, продажа серебра на Ozon.</span></div>
+        <div class="a-grid a-grid--2" style="gap:10px"><div class="a-field"><label>ФИО / название</label><input class="a-input"></div><div class="a-field"><label>ИНН</label><input class="a-input"></div></div>
+        <div class="a-field"><label>Регистрация в ГИИС ДМДК</label><select class="a-input"><option>Нет (продаём без драгметаллов)</option><option>Да — серебро, УИН в карточке товара</option></select><span class="hint">Нужна для серебра и для категории «Ювелирные изделия» на Ozon</span></div>
+      </div>
+      <div class="panel"><h2>Оплата</h2>
+        <div class="a-field"><label class="req">Платёжный провайдер</label><select class="a-input"><option>ЮKassa + «Чеки от ЮKassa»</option><option>Robokassa + «Робочеки»</option><option>Т-Банк (Т-Касса)</option><option>Prodamus</option><option>Т-Банк</option></select></div>
+        <div class="a-grid a-grid--2" style="gap:10px"><div class="a-field"><label>shopId / логин</label><input class="a-input" value="•••••"></div><div class="a-field"><label>Секретный ключ</label><input class="a-input" value="•••••"></div></div>
+        <div class="switch"><span>Карты</span><button class="toggle on"></button></div>
+        <div class="switch"><span>СБП</span><button class="toggle on"></button></div>
+        <div class="switch"><span>Фискальные чеки 54-ФЗ (онлайн-касса)</span><button class="toggle on"></button></div>
+        <div class="a-field" style="margin-top:12px"><label>Время брони при переходе к оплате</label><input class="a-input" value="30 минут"></div>
+      </div>
+      <div class="panel"><h2>Доставка</h2>
+        <div class="switch"><span>СДЭК (API, виджет ПВЗ)</span><button class="toggle on"></button></div>
+        <div class="switch"><span>Почта России</span><button class="toggle on"></button></div>
+        <div class="switch"><span>Самовывоз</span><button class="toggle on"></button></div>
+        <div class="a-grid a-grid--2" style="gap:10px;margin-top:12px"><div class="a-field"><label>Бесплатно от, ₽</label><input class="a-input" value="5 000"></div><div class="a-field"><label>Город отправки</label><input class="a-input" value="Калининград"></div></div>
+        <div class="a-field"><label>Габариты упаковки по умолчанию</label><input class="a-input" value="80 × 80 × 40 мм, 60 г"></div>
+      </div>
+      <div class="panel"><h2>Уведомления и доступ</h2>
+        <div class="a-field"><label>E-mail для заказов</label><input class="a-input"></div>
+        <div class="a-field"><label>Telegram-бот (chat_id)</label><input class="a-input" placeholder="Подключить бота"></div>
+        <div class="switch"><span>Новый заказ / заявка</span><button class="toggle on"></button></div>
+        <div class="switch"><span>Ошибки синхронизации</span><button class="toggle on"></button></div>
+        <div class="switch"><span>Двухфакторная авторизация</span><button class="toggle on"></button></div>
+        <div class="a-field" style="margin-top:12px"><label>Сменить пароль</label><input class="a-input" type="password" placeholder="Новый пароль"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+
+</body>
+</html>

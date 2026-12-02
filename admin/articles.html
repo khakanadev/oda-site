@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статьи — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="articles">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Статьи и подборки</h1></div>
+      <div class="actions"><input class="a-search" placeholder="Поиск по материалам"><a class="btn-a btn-a--primary" href="article.html">+ Новый материал</a></div>
+    </div>
+    <div class="panel">
+      <div class="a-tabs"><button class="active">Все</button><button>Статьи</button><button>Подборки</button><button>Гороскоп</button><button>Уход</button><button>Черновики</button><button>Запланированы</button></div>
+      <div class="a-table-wrap"><table class="a-table" id="tbl"></table></div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const st = ['<span class="st st--ok">Опубликовано</span>', '<span class="st st--ok">Опубликовано</span>', '<span class="st st--warn">Запланировано 01.01</span>', '<span class="st st--ok">Опубликовано</span>', '<span class="st st--off">Черновик</span>', '<span class="st st--ok">Опубликовано</span>'];
+  document.getElementById("tbl").innerHTML = `<tr><th></th><th>Заголовок</th><th>Рубрика</th><th>Каналы</th><th>Статус</th><th>Просмотры</th><th></th></tr>` +
+    ODA.posts.map((a, i) => `<tr><td>${ODA.ph(a.hex)}</td><td><a href="article.html?id=${a.id}"><b>${a.title}</b></a><div class="muted" style="font-size:12px">${a.date}</div></td><td>${a.cat}</td>
+      <td style="white-space:nowrap">${ODA.chan("site", "on")}${ODA.chan("vk", i === 4 ? "off" : i === 2 ? "wait" : "on")}</td><td>${st[i]}</td><td>${[1240, 860, 0, 530, 0, 410][i]}</td><td><a class="btn-a" href="article.html?id=${a.id}">✎</a></td></tr>`).join("");
+</script>
+</body>
+</html>

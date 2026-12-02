@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дашборд — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="dash">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Дашборд</h1></div>
+      <div class="actions"><input class="a-search" placeholder="Поиск по товарам, заказам, статьям"><a class="btn-a btn-a--primary" href="product.html?new=1">+ Товар</a><a class="btn-a" href="article.html">+ Статья</a></div>
+    </div>
+
+    <div class="a-grid a-grid--4">
+      <div class="panel kpi"><span>Выручка за ноябрь</span><b>94 300 ₽</b><span class="up">▲ 18% к октябрю</span></div>
+      <div class="panel kpi"><span>Продано изделий</span><b>12</b><span>Сайт 5 · Ozon 3 · Авито 2 · ВК 2</span></div>
+      <div class="panel kpi"><span>В наличии</span><b>38</b><span>из них 4 в брони</span></div>
+      <div class="panel kpi"><span>Средний чек</span><b>2 950 ₽</b><span>браслеты 45% · колье 30% · кулоны 20%</span></div>
+    </div>
+
+    <div class="a-grid a-grid--main" style="margin-top:20px">
+      <div>
+        <div class="panel">
+          <h2>Новые заказы <a class="gold" href="orders.html" style="font-weight:400;font-size:13px">Все →</a></h2>
+          <div class="a-table-wrap"><table class="a-table" id="orders"></table></div>
+        </div>
+        <div class="panel">
+          <h2>Продажи по каналам, 30 дней</h2>
+          <div class="chart"><i style="height:30%"></i><i style="height:55%"></i><i style="height:20%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:65%"></i><i style="height:30%"></i><i style="height:75%"></i></div>
+          <div style="display:flex;gap:16px;font-size:12px;margin-top:10px" class="muted"><span>Сайт 42%</span><span>Ozon 25%</span><span>Авито 17%</span><span>ВК 16%</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>Площадки <a class="gold" href="channels.html" style="font-weight:400;font-size:13px">Настроить →</a></h2>
+          <div class="switch"><span><span class="ch ch--vk">ВК</span> ВКонтакте</span><span class="st st--ok">OK · 2 мин назад</span></div>
+          <div class="switch"><span><span class="ch ch--ozon">OZ</span> Ozon</span><span class="st st--ok">OK · 5 мин назад</span></div>
+          <div class="switch"><span><span class="ch ch--avito">АВ</span> Авито</span><span class="st st--warn">Фид: 1 ошибка</span></div>
+        </div>
+        <div class="panel">
+          <h2>Требует внимания</h2>
+          <div class="switch"><span>Авито отклонил «Кулон Аммонит»: нет фото на белом фоне</span><a class="gold" href="sync.html">→</a></div>
+          <div class="switch"><span>Ozon: заполните атрибут «Вставка» у 2 товаров</span><a class="gold" href="products.html">→</a></div>
+          <div class="switch"><span>Бронь «Колье из цитрина» истекает через 2 ч</span><a class="gold" href="orders.html">→</a></div>
+          <div class="switch"><span>Гороскоп на январь: черновик</span><a class="gold" href="articles.html">→</a></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const rows = [
+    ["#1042", "Колье из лазурита", "site", "3 600 ₽", '<span class="st st--ok">Оплачен</span>', "сегодня 14:20"],
+    ["OZ-8812", "Чокер с сапфиром", "ozon", "3 800 ₽", '<span class="st st--warn">Собрать до 18:00</span>', "сегодня 11:05"],
+    ["AV-5521", "Кольцо Коралл Fossil", "avito", "2 300 ₽", '<span class="st st--warn">Авито Доставка</span>', "вчера"],
+    ["VK-311", "Колье из флюорита", "vk", "3 700 ₽", '<span class="st st--off">Ждёт оплаты</span>', "вчера"]
+  ];
+  document.getElementById("orders").innerHTML = `<tr><th>№</th><th>Товар</th><th>Канал</th><th>Сумма</th><th>Статус</th><th>Дата</th></tr>` +
+    rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${ODA.chan(r[2], "on")}</td><td>${r[3]}</td><td>${r[4]}</td><td class="muted">${r[5]}</td></tr>`).join("");
+</script>
+</body>
+</html>

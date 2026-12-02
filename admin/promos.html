@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акции и промокоды — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="promos">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Акции и промокоды</h1></div>
+      <div class="actions"><button class="btn-a btn-a--primary">+ Акция</button><button class="btn-a">+ Промокод</button></div>
+    </div>
+
+    <div class="a-grid a-grid--main">
+      <div class="panel">
+        <h2>Акции</h2>
+        <div class="a-table-wrap"><table class="a-table">
+          <tr><th>Название</th><th>Тип</th><th>Период</th><th>На главной</th><th>На площадках</th><th>Статус</th></tr>
+          <tr><td><b>−10% на второе украшение</b></td><td>N-й товар со скидкой</td><td>01.12 – 31.12</td><td>✓</td><td class="muted">только сайт</td><td><span class="st st--ok">Активна</span></td></tr>
+          <tr><td><b>Камень месяца: лабрадорит −15%</b></td><td>Скидка на товары</td><td>01.12 – 31.12</td><td>—</td><td>старая цена → ВК, Ozon, Авито</td><td><span class="st st--ok">Активна</span></td></tr>
+          <tr><td><b>Чёрная пятница</b></td><td>Скидка на всё</td><td>27.11 – 30.11</td><td>—</td><td>—</td><td><span class="st st--off">Завершена</span></td></tr>
+        </table></div>
+        <h2 style="margin-top:28px">Промокоды</h2>
+        <div class="a-table-wrap"><table class="a-table">
+          <tr><th>Код</th><th>Скидка</th><th>Условия</th><th>Использован</th><th>Действует до</th></tr>
+          <tr><td><code>ODA2026</code></td><td>10%</td><td>от 2 товаров</td><td>7 / ∞</td><td>31.12</td></tr>
+          <tr><td><code>VK500</code></td><td>500 ₽</td><td>подписчикам ВК, от 6 000 ₽</td><td>12 / 50</td><td>15.01</td></tr>
+          <tr><td><code>BDAY-…</code></td><td>10%</td><td>генерируется к дню рождения</td><td>—</td><td>7 дней</td></tr>
+        </table></div>
+      </div>
+      <aside class="panel">
+        <h2>Новая акция</h2>
+        <div class="a-field"><label class="req">Название</label><input class="a-input" placeholder="Например: Камень месяца"></div>
+        <div class="a-field"><label class="req">Тип</label><select class="a-input"><option>Скидка % на выбранные товары</option><option>Скидка ₽ на выбранные товары</option><option>N-й товар со скидкой</option><option>Бесплатная доставка</option><option>Подарок к заказу</option></select></div>
+        <div class="a-field"><label>Товары</label><select class="a-input"><option>По камню: Лабрадорит</option><option>По типу</option><option>Выбрать вручную</option></select></div>
+        <div class="a-grid a-grid--2" style="gap:10px"><div class="a-field"><label>С</label><input class="a-input" value="01.12.2026"></div><div class="a-field"><label>По</label><input class="a-input" value="31.12.2026"></div></div>
+        <div class="switch"><span>Баннер на главной</span><button class="toggle"></button></div>
+        <div class="switch"><span>Передать «старую цену» на площадки</span><button class="toggle on"></button></div>
+        <div class="a-field" style="margin-top:12px"><label>Баннер (1920×800 и 800×1000 для мобильных)</label><div class="uploader" style="grid-template-columns:1fr 1fr"><div class="add">+ Десктоп</div><div class="add">+ Мобильный</div></div></div>
+        <button class="btn-a btn-a--primary">Сохранить</button>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../">
+  <div class="login">
+    <form onsubmit="event.preventDefault();location.href='index.html'">
+      <div class="logo" style="margin-bottom:12px"><img class="logo__img" src="../assets/img/logo-dark.png" alt="O.D.A" style="height:48px"><span class="logo__sub">панель управления</span></div>
+      <div class="a-field"><label>Логин</label><input class="a-input" value="admin"></div>
+      <div class="a-field"><label>Пароль</label><input class="a-input" type="password" value="password"></div>
+      <div class="a-field"><label>Код из Telegram / приложения (2FA)</label><input class="a-input" placeholder="000 000"></div>
+      <button class="btn btn--gold btn--block">Войти</button>
+    </form>
+  </div>
+  <script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

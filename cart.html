@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оформление заказа — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="cart">
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">Главная</a> / Оформление заказа</div>
+    <h1 style="font-size:clamp(36px,5vw,56px)">Оформление заказа</h1>
+    <p>Без регистрации. Изделие бронируется за вами на 30 минут с момента перехода к оплате.</p>
+  </div>
+
+  <form class="checkout" id="checkout" onsubmit="event.preventDefault();done()">
+    <div>
+      <div class="step">
+        <h3><span>01</span>Контакты</h3>
+        <div class="form-row">
+          <div class="field"><label>Имя и фамилия</label><input class="input" required placeholder="Анна Иванова"></div>
+          <div class="field"><label>Телефон</label><input class="input" required placeholder="+7 (___) ___-__-__"></div>
+        </div>
+        <div class="field"><label>E-mail (сюда придёт чек)</label><input class="input" type="email" required placeholder="anna@mail.ru"></div>
+        <label class="muted" style="font-size:13px;display:flex;gap:8px"><input type="checkbox"> Это подарок: положить открытку и не вкладывать чек</label>
+      </div>
+
+      <div class="step">
+        <h3><span>02</span>Доставка</h3>
+        <div class="options">
+          <label class="option"><input type="radio" name="d" checked><div>СДЭК — пункт выдачи<small>2–5 дней · выбор ПВЗ на карте</small></div><b>0 ₽</b></label>
+          <label class="option"><input type="radio" name="d"><div>СДЭК — курьером<small>2–5 дней</small></div><b>390 ₽</b></label>
+          <label class="option"><input type="radio" name="d"><div>Почта России<small>4–10 дней · в любой населённый пункт</small></div><b>0 ₽</b></label>
+          <label class="option"><input type="radio" name="d"><div>Самовывоз, Калининград<small>По договорённости</small></div><b>0 ₽</b></label>
+        </div>
+        <div class="field"><label>Город, адрес или пункт выдачи</label><input class="input" placeholder="Начните вводить адрес"></div>
+      </div>
+
+      <div class="step">
+        <h3><span>03</span>Оплата</h3>
+        <div class="options">
+          <label class="option"><input type="radio" name="p" checked><div>Банковской картой онлайн<small>Мир, Visa, Mastercard · через ЮKassa / Robokassa / Т-Банк</small></div><span class="muted">→</span></label>
+          <label class="option"><input type="radio" name="p"><div>СБП<small>Оплата по QR-коду из приложения банка</small></div><span class="muted">→</span></label>
+          <label class="option"><input type="radio" name="p"><div>Долями / в рассрочку<small>4 платежа без переплаты (опция, зависит от провайдера)</small></div><span class="muted">→</span></label>
+        </div>
+      </div>
+
+      <div class="step">
+        <h3><span>04</span>Комментарий</h3>
+        <textarea class="input" rows="3" placeholder="Текст для открытки, удобное время звонка и т. п."></textarea>
+      </div>
+    </div>
+
+    <aside class="summary">
+      <h3>Ваш заказ</h3>
+      <div id="items"></div>
+      <div class="range"><input class="input" placeholder="Промокод"><button type="button" class="btn btn--ghost btn--sm">OK</button></div>
+      <div class="totals">
+        <div><span>Товары</span><span id="t-sum"></span></div>
+        <div><span>Скидка</span><span>0 ₽</span></div>
+        <div><span>Доставка</span><span>0 ₽</span></div>
+        <div class="total"><span>Итого</span><span id="t-total"></span></div>
+      </div>
+      <button class="btn btn--block">Перейти к оплате</button>
+      <p class="muted" style="font-size:12px;margin:0">Нажимая кнопку, вы соглашаетесь с <a class="gold" href="info.html#offer">офертой</a> и <a class="gold" href="info.html#privacy">политикой обработки данных</a>.</p>
+    </aside>
+  </form>
+
+  <div id="success" style="display:none;text-align:center;padding:100px 0">
+    <span class="eyebrow">Заказ № 1042</span>
+    <h1 style="font-size:48px;margin:16px 0">Спасибо!</h1>
+    <p class="muted" style="max-width:480px;margin:0 auto 28px">Оплата прошла. Чек отправлен на e-mail. Мы упакуем украшение и пришлём трек-номер в течение 1–2 дней.</p>
+    <a class="btn" href="catalog.html">Вернуться в каталог</a>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const p = ODA.products[0];
+  document.getElementById("items").innerHTML = `<div class="line-item">${ODA.ph(p.hex, "", "", p.id)}<div><div style="font-family:var(--font-display);font-size:20px">${p.name}</div><div class="muted" style="font-size:13px">${p.stone}</div></div><b>${ODA.money(p.price)}</b></div>`;
+  document.getElementById("t-sum").textContent = document.getElementById("t-total").textContent = ODA.money(p.price);
+  function done() { document.getElementById("checkout").style.display = "none"; document.querySelector(".page-head").style.display = "none"; document.getElementById("success").style.display = "block"; scrollTo(0, 0); }
+</script>
+</body>
+</html>

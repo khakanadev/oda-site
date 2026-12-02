@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал синхронизации — Админка O.D.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin" data-root="../" data-apage="sync">
+<div class="a-layout">
+  <div id="a-side"></div>
+  <main class="a-main">
+    <div class="a-top">
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn-a a-burger" onclick="toggleSide()">☰</button><h1>Журнал синхронизации</h1></div>
+      <div class="actions"><select class="a-input" style="width:auto"><option>Все площадки</option><option>ВК</option><option>Ozon</option><option>Авито</option></select><select class="a-input" style="width:auto"><option>Все события</option><option>Только ошибки</option><option>Конфликты</option></select></div>
+    </div>
+
+    <div class="panel" style="border-color:var(--danger)">
+      <h2>⚠ Конфликт: изделие продано дважды</h2>
+      <p style="margin:0 0 12px">«Чокер с сапфиром и азурмалахитом» купили на Ozon (OZ-8812, 11:05) и на сайте (#1043, 11:07). Сайт снял товар с площадок в 11:05:40, но покупатель уже был на шаге оплаты.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-a btn-a--primary">Вернуть деньги покупателю сайта</button><button class="btn-a">Отменить заказ Ozon</button><button class="btn-a">Предложить похожее изделие</button></div>
+    </div>
+
+    <div class="panel">
+      <h2>События</h2>
+      <div class="a-table-wrap"><table class="a-table" id="tbl"></table></div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/stones.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+  const rows = [
+    ["02.12 14:20", "ozon", "Колье из лазурита", "Изменение цены", "/v1/product/import/prices", '<span class="st st--ok">OK</span>'],
+    ["02.12 14:19", "vk", "Колье из лазурита", "Изменение цены", "market.edit", '<span class="st st--ok">OK</span>'],
+    ["02.12 14:00", "avito", "Кулон Аммонит", "Загрузка фида", "autoload v4", '<span class="st st--err">Отклонено: фото меньше требуемого размера</span>'],
+    ["02.12 11:05", "ozon", "Чокер с сапфиром", "Новый заказ (push)", "TYPE_NEW_POSTING", '<span class="st st--ok">Бронь на сайте</span>'],
+    ["02.12 11:05", "vk", "Чокер с сапфиром", "Снять с продажи", "market.edit stock_amount=0", '<span class="st st--ok">OK</span>'],
+    ["02.12 11:05", "avito", "Чокер с сапфиром", "Снять с продажи", "фид: DateEnd", '<span class="st st--warn">Ждёт загрузки 12:00</span>'],
+    ["02.12 11:07", "site", "Чокер с сапфиром", "Заказ #1043", "—", '<span class="st st--err">Конфликт</span>'],
+    ["01.12 10:02", "vk", "Браслет Кварц Семь Мелодий", "Публикация", "market.add", '<span class="st st--err">Ошибка 15: нет прав market</span>']
+  ];
+  document.getElementById("tbl").innerHTML = `<tr><th>Время</th><th>Канал</th><th>Товар</th><th>Действие</th><th>Метод</th><th>Результат</th><th></th></tr>` +
+    rows.map(r => `<tr><td class="muted" style="white-space:nowrap">${r[0]}</td><td>${ODA.chan(r[1], "on")}</td><td>${r[2]}</td><td>${r[3]}</td><td><code style="font-size:12px">${r[4]}</code></td><td>${r[5]}</td><td>${r[5].includes("err") ? '<button class="btn-a">Повторить</button>' : ""}</td></tr>`).join("");
+</script>
+</body>
+</html>

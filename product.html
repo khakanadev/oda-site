@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Изделие — O.D.A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-page="catalog">
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="crumbs" style="padding-top:28px" id="crumbs"></div>
+  <div class="product">
+    <div>
+      <div class="gallery">
+        <div class="gallery__thumbs" id="thumbs"></div>
+        <div class="gallery__main" id="main-photo"></div>
+      </div>
+    </div>
+
+    <div class="pinfo" id="info"></div>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head"><div><span class="eyebrow">С тем же камнем или настроением</span><h2>Вам может понравиться</h2></div></div>
+    <div class="grid grid--4" id="related"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/stones.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const p = ODA.byId(ODA.qs("id")) || ODA.products[0];
+  document.title = p.name + " — O.D.A";
+  document.getElementById("crumbs").innerHTML = `<a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <a href="catalog.html?type=${p.type}">${ODA.types[p.type].name}</a> / ${p.name}`;
+
+  const shots = ["Общий план", "На модели", "Макро камня", "В упаковке"].slice(0, Math.max(1, p.photos || 1));
+  document.getElementById("thumbs").innerHTML = shots.map((s, i) => `<div onclick="pick(${i})">${ODA.ph(p.hex, "", i === 0 ? "active" : "", i ? p.id + "-" + (i + 1) : p.id)}</div>`).join("");
+  function pick(i) {
+    document.getElementById("main-photo").innerHTML = ODA.ph(p.hex, shots[i], "", i ? p.id + "-" + (i + 1) : p.id);
+    document.querySelectorAll("#thumbs .ph").forEach((el, j) => el.classList.toggle("active", i === j));
+  }
+  pick(0);
+
+  const signs = (p.zodiac || []).map(z => ODA.zodiac.find(x => x.id === z)).map(z => `<a class="tag" href="catalog.html?zodiac=${z.id}">${z.sym}&#xFE0E; ${z.name}</a>`).join(" ");
+  const sold = p.status === "sold", reserved = p.status === "reserved";
+  const sizes = p.sizes ? `<div><div class="eyebrow" style="color:var(--text-muted);margin-bottom:10px">Размер · <a class="gold" href="info.html#sizes" style="text-transform:none;letter-spacing:0">Как узнать размер?</a></div>
+      <div class="sizes">${p.sizes.map((s, i) => `<button class="size ${i === 0 ? "active" : ""}">${s}</button>`).join("")}</div>
+      <p class="muted" style="font-size:13px;margin:8px 0 0">Размер браслета/кольца подгоним бесплатно (3–5 дней).</p></div>` : "";
+
+  document.getElementById("info").innerHTML = `
+    <div>
+      <div class="eyebrow">${ODA.types[p.type].one} · ${p.stone}</div>
+      <h1 style="font-size:clamp(34px,4vw,50px);margin-top:10px">${p.name}</h1>
+      <div class="muted" style="font-size:13px;margin-top:8px">Артикул ${p.id.toUpperCase()}</div>
+    </div>
+    <div class="pinfo__price">${sold ? '<span class="muted">Нашло владельца</span>' : ODA.money(p.price) + (p.oldPrice ? `<s>${ODA.money(p.oldPrice)}</s>` : "")}</div>
+    <div class="unique">${sold ? "Это изделие уже продано. Мы можем подобрать похожий камень и сделать новое." : reserved ? "Изделие забронировано до 18:00 завтра. Можно встать в очередь." : "Единственный экземпляр. Повторить точно такой же камень невозможно."}</div>
+    ${sizes}
+    <div class="buy">
+      ${sold ? '<a href="info.html#custom" class="btn">Хочу похожее</a>' : reserved ? '<button class="btn">Сообщить, если освободится</button>' : '<a href="cart.html" class="btn">Добавить в корзину</a>'}
+      <button class="btn btn--ghost" aria-label="В избранное" style="padding:15px 18px">${ODA.icons.heart.replace("<svg", '<svg style="width:18px;height:18px;stroke:currentColor;fill:none"')}</button>
+    </div>
+    ${sold ? "" : `<div class="elsewhere"><span class="muted">Удобнее на маркетплейсе? Это же изделие:</span>
+      <div class="elsewhere__links">
+        <a class="mp-btn" href="#"><i style="background:#005BFF"></i>Ozon</a>
+        <a class="mp-btn" href="#"><i style="background:#00AAFF"></i>Авито</a>
+        <a class="mp-btn" href="https://vk.ru/product-219420611_${p.vk}" target="_blank" rel="noopener"><i style="background:#0077FF"></i>ВК Маркет</a>
+      </div></div>`}
+
+    <dl class="specs">
+      <dt>Камень</dt><dd>${p.stoneId ? `<a class="gold" href="stones.html#${p.stoneId}">${p.stone}</a>` : p.stone}, натуральный</dd>
+      <dt>Фурнитура</dt><dd>${p.metal}</dd>
+      <dt>Размер / длина</dt><dd class="muted">уточнить (в ВК не указано)</dd>
+      <dt>Вес</dt><dd class="muted">уточнить</dd>
+      ${signs ? `<dt>Подходит знакам</dt><dd style="display:flex;gap:6px;flex-wrap:wrap">${signs}</dd>` : ""}
+    </dl>
+
+    <div class="accordion">
+      <details open><summary>Описание</summary><div class="acc-body" style="white-space:pre-line">${p.desc || ""}</div></details>
+      <details><summary>О камне</summary><div class="acc-body">
+        <div class="stone-box">${ODA.ph(p.hex, "", "", null)}<div><b style="color:var(--text)">${p.stone}</b><br>Краткая справка из энциклопедии камней: цвет, твёрдость, месторождения, традиционные значения. <a class="gold" href="stones.html#${p.stoneId}">Подробнее →</a></div></div>
+      </div></details>
+      <details><summary>Уход</summary><div class="acc-body">Снимайте украшение перед душем, бассейном и спортом. Храните отдельно в мягком мешочке. Протирайте сухой мягкой тканью, не используйте химию.</div></details>
+      <details><summary>Доставка и оплата</summary><div class="acc-body">СДЭК и Почта России, 2–7 дней. Бесплатно от 5 000 ₽. Оплата картой или через СБП на сайте; чек приходит на e-mail. В подарок — мешочек для хранения.</div></details>
+      <details><summary>Гарантия и возврат</summary><div class="acc-body">14 дней на возврат надлежащего качества, гарантия на фурнитуру 6 месяцев.</div></details>
+    </div>
+  `;
+
+  document.getElementById("related").innerHTML = ODA.products.filter(x => x.id !== p.id && x.status !== "sold").slice(0, 4).map(ODA.card).join("");
+</script>
+</body>
+</html>
